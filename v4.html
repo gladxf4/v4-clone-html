@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnalyZer | Dashboard</title>
+
+    <!-- Fonts and Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono&family=Space+Grotesk:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zinc: {
+                            950: '#09090b',
+                            900: '#18181b',
+                            800: '#27272a',
+                            700: '#3f3f46',
+                            600: '#52525b',
+                            400: '#a1a1aa',
+                            300: '#d4d4d8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Work Sans', 'Lato', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin-slow 4s linear infinite',
+                        'gradient-x': 'gradient-x 3s ease infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-zinc-950 text-white font-sans home_scrollbar overflow-x-hidden selection:bg-purple-500/30">
+
+    <!-- Sidenav Overlay & Menu -->
+    <div class="sidenav-overlay" id="sidenav-overlay"></div>
+    <div class="sidenav" id="sidenav">
+        <div class="sidenav-header">
+            <button class="close-sidenav-btn" id="close-sidenav-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </div>
+
+        <div class="user-profile">
+            <img src="https://i.ibb.co/tpmmDr6H/guest.jpg" alt="Guest" class="user-avatar">
+            <h2 class="user-name">Guest</h2>
+            <div style="width: 75%; height: 1px; background: #27272a; margin: 0.5rem 0;"></div>
+            <button class="login-btn" onclick="alert('Demo: Redirect to Discord Login')">
+                <i class="fa-brands fa-discord"></i> Login
+            </button>
+        </div>
+
+        <div class="sidenav-menu">
+            <span class="menu-label">Menu</span>
+            <ul style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <li><a href="v4.html" class="sidenav-link"><i class="fa-solid fa-rocket"></i> v4</a></li>
+                <li><a href="contact.html" class="sidenav-link"><i class="fa-solid fa-comments"></i> Contact</a></li>
+                <li><a href="faq.html" class="sidenav-link"><i class="fa-solid fa-circle-info"></i> FAQs</a></li>
+            </ul>
+
+            <span class="menu-label" style="margin-top: 1.5rem;">Links</span>
+            <ul style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <li><a href="https://paypal.me/gladxf4" class="sidenav-link" target="_blank"><i
+                            class="fa-solid fa-hands-helping"></i> Contribute</a></li>
+                <li><a href="discord.html" class="sidenav-link"><i class="fa-brands fa-discord"></i> Discord</a></li>
+            </ul>
+        </div>
+
+        <div class="sidenav-footer">
+            <p class="dev-credit"><i class="fa-solid fa-code"></i> Developed by <span
+                    style="color: #c084fc;">@gladxf4</span></p>
+            <div class="sidenav-socials">
+                <a href="https://x.com/gladxf4" class="sidenav-social-icon" target="_blank"><i
+                        class="fa-brands fa-x-twitter"></i></a>
+                <a href="discord.html" class="sidenav-social-icon"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://github.com/gladxf4" class="sidenav-social-icon" target="_blank"><i
+                        class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo-container" onclick="window.location.href='index.html'">
+                <img src="https://i.ibb.co/7JrX3kMv/v41-logo.webp" alt="Analyzer Logo" class="logo-img">
+                <div>
+                    <span class="logo-text">AnalyZer</span>
+                    <span class="logo-version">v4</span>
+                </div>
+            </div>
+
+            <div class="nav-links" id="nav-links">
+                <a href="contact.html" class="nav-btn">Contact Us</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="min-h-screen bg-gradient-to-br from-zinc-950 via-purple-950/20 to-zinc-950 px-4 pt-24 pb-16">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Welcome Header -->
+            <div class="text-center mb-16 relative">
+                <!-- Divider -->
+                <div class="absolute inset-0 flex items-center justify-center -z-10">
+                    <div class="w-full border-t border-zinc-800/50"></div>
+                </div>
+
+                <div
+                    class="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-zinc-950/60 border border-purple-500/40 backdrop-blur-sm">
+                    <h2 class="text-lg text-amber-400/80 font-medium flex items-center gap-2">
+                        Hey there, <span
+                            class="bg-gradient-to-r from-pink-600 to-purple-500 bg-clip-text text-transparent font-semibold">Guest!</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                <!-- Analysis -->
+                <a href="#" class="group relative block h-full">
+                    <!-- Using # because analysis.html doesn't exist, but placeholder link -->
+                    <div
+                        class="relative h-full rounded-2xl p-6 bg-gradient-to-br from-zinc-950/20 via-zinc-900/10 to-purple-950/15 backdrop-blur-xl border border-zinc-700/40 hover:shadow-2xl hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-4">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-zinc-800/30 border border-zinc-600/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                    <i class="fa-solid fa-chart-line text-blue-400 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h3
+                                    class="text-lg font-semibold mb-2 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
+                                    Analysis</h3>
+                                <p class="text-sm text-zinc-300 group-hover:text-zinc-200 leading-relaxed">Gain deep
+                                    insights with tailored filters, stats, and trends</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-zinc-600/30">
+                                <div
+                                    class="w-8 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Battle Logs -->
+                <a href="#" class="group relative block h-full">
+                    <div
+                        class="relative h-full rounded-2xl p-6 bg-gradient-to-br from-zinc-950/20 via-zinc-900/10 to-purple-950/15 backdrop-blur-xl border border-zinc-700/40 hover:shadow-2xl hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-4">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-zinc-800/30 border border-zinc-600/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                    <i class="fa-solid fa-clock-rotate-left text-red-400 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h3
+                                    class="text-lg font-semibold mb-2 bg-gradient-to-r from-red-500 to-pink-400 bg-clip-text text-transparent">
+                                    Battle Logs</h3>
+                                <p class="text-sm text-zinc-300 group-hover:text-zinc-200 leading-relaxed">Review past
+                                    matches for a given player</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-zinc-600/30">
+                                <div
+                                    class="w-8 h-0.5 bg-gradient-to-r from-red-500 to-pink-400 rounded-full transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Deck Builder -->
+                <a href="#" class="group relative block h-full">
+                    <div
+                        class="relative h-full rounded-2xl p-6 bg-gradient-to-br from-zinc-950/20 via-zinc-900/10 to-purple-950/15 backdrop-blur-xl border border-zinc-700/40 hover:shadow-2xl hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-4">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-zinc-800/30 border border-zinc-600/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                    <i class="fa-solid fa-layer-group text-emerald-400 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h3
+                                    class="text-lg font-semibold mb-2 bg-gradient-to-r from-emerald-500 to-green-400 bg-clip-text text-transparent">
+                                    Deck Builder</h3>
+                                <p class="text-sm text-zinc-300 group-hover:text-zinc-200 leading-relaxed">Create and
+                                    save decks with our interactive UI</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-zinc-600/30">
+                                <div
+                                    class="w-8 h-0.5 bg-gradient-to-r from-emerald-500 to-green-400 rounded-full transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Saved Decks -->
+                <a href="#" class="group relative block h-full">
+                    <div
+                        class="relative h-full rounded-2xl p-6 bg-gradient-to-br from-zinc-950/20 via-zinc-900/10 to-purple-950/15 backdrop-blur-xl border border-zinc-700/40 hover:shadow-2xl hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-4">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-zinc-800/30 border border-zinc-600/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                    <i class="fa-solid fa-bookmark text-teal-400 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h3
+                                    class="text-lg font-semibold mb-2 bg-gradient-to-r from-teal-500 to-teal-400 bg-clip-text text-transparent">
+                                    Saved Decks</h3>
+                                <p class="text-sm text-zinc-300 group-hover:text-zinc-200 leading-relaxed">Access your
+                                    collection of carefully crafted decks</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-zinc-600/30">
+                                <div
+                                    class="w-8 h-0.5 bg-gradient-to-r from-teal-500 to-teal-400 rounded-full transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- My Toolkit -->
+                <a href="#" class="group relative block h-full">
+                    <div
+                        class="relative h-full rounded-2xl p-6 bg-gradient-to-br from-zinc-950/20 via-zinc-900/10 to-purple-950/15 backdrop-blur-xl border border-zinc-700/40 hover:shadow-2xl hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300">
+                        <div class="flex flex-col h-full">
+                            <div class="flex items-center justify-between mb-4">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-zinc-800/30 border border-zinc-600/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                    <i class="fa-solid fa-screwdriver-wrench text-fuchsia-400 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h3
+                                    class="text-lg font-semibold mb-2 bg-gradient-to-r from-fuchsia-500 via-fuchsia-400 to-fuchsia-300 bg-clip-text text-transparent">
+                                    My Toolkit</h3>
+                                <p class="text-sm text-zinc-300 group-hover:text-zinc-200 leading-relaxed">Access your
+                                    collection of exclusive tools and resources (CRL Tier Only)</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-zinc-600/30">
+                                <div
+                                    class="w-8 h-0.5 bg-gradient-to-r from-fuchsia-500 to-fuchsia-300 rounded-full transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="terms.html" class="footer-link">T&C</a>
+                <a href="faq.html" class="footer-link">FAQs</a>
+                <a href="privacy.html" class="footer-link">Privacy</a>
+            </div>
+            <div class="text-center" style="color: var(--zinc-400);">
+                &copy; 2025 AnalyZer <span style="opacity: 0.5;">|</span> All rights reserved
+            </div>
+            <div class="footer-socials">
+                <a href="discord.html" class="social-icon"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://x.com/analyzerbotcr" class="social-icon" target="_blank"><i
+                        class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://paypal.me/gladxf4" class="social-icon" target="_blank"><i
+                        class="fa-solid fa-hand-holding-heart"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

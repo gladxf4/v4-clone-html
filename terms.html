@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - AnalyZer</title>
+    <!-- Fonts and Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <!-- Sidenav Overlay & Menu -->
+    <div class="sidenav-overlay" id="sidenav-overlay"></div>
+    <div class="sidenav" id="sidenav">
+        <div class="sidenav-header">
+            <button class="close-sidenav-btn" id="close-sidenav-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </div>
+
+        <div class="user-profile">
+            <img src="https://i.ibb.co/tpmmDr6H/guest.jpg" alt="Guest" class="user-avatar">
+            <h2 class="user-name">Guest</h2>
+            <div style="width: 75%; height: 1px; background: #27272a; margin: 0.5rem 0;"></div>
+            <button class="login-btn" onclick="alert('Demo: Redirect to Discord Login')">
+                <i class="fa-brands fa-discord"></i> Login
+            </button>
+        </div>
+
+        <div class="sidenav-menu">
+            <span class="menu-label">Menu</span>
+            <ul style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <li><a href="v4.html" class="sidenav-link"><i class="fa-solid fa-rocket"></i> v4</a></li>
+                <li><a href="contact.html" class="sidenav-link"><i class="fa-solid fa-comments"></i> Contact</a></li>
+                <li><a href="faq.html" class="sidenav-link"><i class="fa-solid fa-circle-info"></i> FAQs</a></li>
+            </ul>
+
+            <span class="menu-label" style="margin-top: 1.5rem;">Links</span>
+            <ul style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <li><a href="https://paypal.me/gladxf4" class="sidenav-link" target="_blank"><i
+                            class="fa-solid fa-hands-helping"></i> Contribute</a></li>
+                <li><a href="discord.html" class="sidenav-link"><i class="fa-brands fa-discord"></i> Discord</a></li>
+            </ul>
+        </div>
+
+        <div class="sidenav-footer">
+            <p class="dev-credit"><i class="fa-solid fa-code"></i> Developed by <span
+                    style="color: #c084fc;">@gladxf4</span></p>
+            <div class="sidenav-socials">
+                <a href="https://x.com/gladxf4" class="sidenav-social-icon" target="_blank"><i
+                        class="fa-brands fa-x-twitter"></i></a>
+                <a href="discord.html" class="sidenav-social-icon"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://github.com/gladxf4" class="sidenav-social-icon" target="_blank"><i
+                        class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo-container" onclick="window.location.href='index.html'">
+                <img src="https://i.ibb.co/7JrX3kMv/v41-logo.webp" alt="Analyzer Logo" class="logo-img">
+                <div>
+                    <span class="logo-text">AnalyZer</span>
+                    <span class="logo-version">v4</span>
+                </div>
+            </div>
+
+            <div class="nav-links" id="nav-links">
+                <a href="contact.html" class="nav-btn">Contact Us</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </button>
+        </div>
+    </nav>
+
+
+    <div class="content-page fade-up">
+        <div class="container" style="max-width: 800px;">
+            <a href="javascript:history.back()" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <div
+                    style="width: 64px; height: 64px; background: rgba(168, 85, 247, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                    <i class="fa-solid fa-shield-halved" style="color: var(--primary); font-size: 2rem;"></i>
+                </div>
+                <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">Terms of Service</h1>
+                <p style="color: var(--zinc-400);">Last updated: February 18, 2025</p>
+            </div>
+
+            <div class="content-box">
+                <h2 style="font-size: 1.25rem; font-weight: 600; color: white; margin-bottom: 1rem;">1. Terms of Use
+                </h2>
+                <p style="color: var(--zinc-400); margin-bottom: 0.5rem;">By accessing AnalyZer, you agree to be bound
+                    by these terms of service and agree that you are responsible for compliance with any applicable
+                    local laws.</p>
+                <p style="color: var(--zinc-400); margin-bottom: 0.5rem;">If you do not agree with any of these terms,
+                    you are prohibited from using or accessing this site.</p>
+            </div>
+
+            <div class="content-box">
+                <h2 style="font-size: 1.25rem; font-weight: 600; color: white; margin-bottom: 1rem;">2. Free Tier and
+                    Subscriptions</h2>
+                <p style="color: var(--zinc-400); margin-bottom: 0.5rem;">Currently, we don't offer free trials. We do
+                    offer a free tier, but that doesn't include all features. Different tiers along with their features
+                    are available on our pricing page.</p>
+                <p style="color: var(--zinc-400); margin-bottom: 0.5rem;">Please note that subscriptions are not
+                    refundable. If you cancel your subscription at any given time, you will not be able to get a refund
+                    for the unused portion of your subscription, and the cancellation takes effect immediately.</p>
+            </div>
+
+            <div class="content-box">
+                <h2 style="font-size: 1.25rem; font-weight: 600; color: white; margin-bottom: 1rem;">3. Contact Us</h2>
+                <p style="color: var(--zinc-400);">If you have any questions about these terms, please contact us at
+                    support@analyzerbot.in</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="terms.html" class="footer-link">T&C</a>
+                <a href="faq.html" class="footer-link">FAQs</a>
+                <a href="privacy.html" class="footer-link">Privacy</a>
+            </div>
+            <div class="text-center" style="color: var(--zinc-400);">
+                &copy; 2025 AnalyZer <span style="opacity: 0.5;">|</span> All rights reserved
+            </div>
+            <div class="footer-socials">
+                <a href="discord.html" class="social-icon"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://x.com/analyzerbotcr" class="social-icon" target="_blank"><i
+                        class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://paypal.me/gladxf4" class="social-icon" target="_blank"><i
+                        class="fa-solid fa-hand-holding-heart"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
